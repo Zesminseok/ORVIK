@@ -204,7 +204,7 @@ Avec le mode de deck en VIRTUAL, les decks virtuels lisent des fichiers audio de
 7. **Forme d'onde globale** — cliquez ou glissez pour déplacer la position.
 8. **|◀, CUE, ▶** — CUE en pause fixe le point de cue et lit tant qu'il est maintenu ; en lecture, il revient au point de cue. ▶ lit et met en pause ; |◀ arrête et revient au début.
 9. **Ouvrir** — cliquez pour choisir un fichier audio, ou déposez-en un ici.
-10. **Ajouter un deck virtuel** — ajoute un autre deck virtuel, jusqu'à 6.
+10. **Ajouter un deck virtuel** — ajoute un autre deck virtuel, jusqu'à 8.
 
 Fichiers pris en charge : MP3, WAV, AIFF, FLAC, AAC, M4A (AAC, ALAC), OGG, MP4 (audio). Tout format qu'un CDJ ouvre s'ouvre ici.
 
@@ -399,7 +399,7 @@ Le titre de la fenêtre nomme les groupes qu'elle affiche : « Appel des cues (T
 
 - **Maître SMPTE** — le deck derrière la couche MASTER de SMPTE OUT : MASTER ← A ou B, puis le deck de cette couche (par défaut). Tant que MASTER tourne sur CLOCK ou FREEWHEEL, le master de tempo CDJ.
 - **Maître de tempo** — le master CDJ.
-- **Platine ON AIR (auto)** — le deck qui part à l'antenne, choisi d'après la lecture, le fader et le temps restant, comme la disposition FLOW choisit son deck principal. Il peut changer avant que le DJ appuie sur MASTER.
+- **Platine en lecture (auto)** — le deck qui part à l'antenne, choisi d'après la lecture, le fader et le temps restant, comme la disposition FLOW choisit son deck principal. Il peut changer avant que le DJ appuie sur MASTER.
 
 Sans un tel deck, la vue affiche « Pas de platine master » ; si son morceau n'est pas dans la set list, « Absent de la set list » ; si le morceau n'a pas de cues, « Ce morceau n'a pas de cue. »
 
@@ -437,7 +437,7 @@ Dans le grand compte à rebours (les 5, 10, 15 ou 30 dernières secondes, choisi
 
 | Section | Éléments |
 | --- | --- |
-| Affichage | écran (Tableau, Couches), grand compte à rebours dès (5, 10, 15, 30 s), afficher mesures.temps et cases de temps, compte des temps à partir de (3, 5, 10), groupes affichés, couleur de la forme d'onde des couloirs (Piste (CDJ), Gris, Désactivé), platine suivie (Maître SMPTE, Maître de tempo, Platine ON AIR (auto)) |
+| Affichage | écran (Tableau, Couches), grand compte à rebours dès (5, 10, 15, 30 s), afficher mesures.temps et cases de temps, compte des temps à partir de (3, 5, 10), groupes affichés, couleur de la forme d'onde des couloirs (Piste (CDJ), Gris, Désactivé), platine suivie (Maître SMPTE, Maître de tempo, Platine en lecture (auto)) |
 | Vue web | l'adresse pour téléphones et tablettes, **Copier l'adresse**, **Ouvrir dans le navigateur**. Le visualiseur web doit être activé dans les réglages. |
 | Annonces vocales | dire (Nom+décompte, Nom seul, Décompte seul), prévenir (8 temps, 4 temps), décompte (3 temps, Non), dernier mot (GO, Non), voix, sortie (appareil, canal, niveau, tester), clic (Non, Pendant le compte, Toujours) et volume du clic, un haut-parleur par groupe |
 
@@ -465,10 +465,14 @@ Avec le visualiseur web activé dans les réglages, les téléphones, tablettes 
 ![NETWORK](images/16-network.png)
 
 1. **État de PRO DJ LINK** — si ORVIK est prêt à recevoir PRO DJ LINK. La présence de CDJ se voit dans la liste des appareils.
-2. **Liste des appareils** — numéro, type, modèle et IP de chaque CDJ et DJM vu.
+2. **Liste des appareils** — numéro, type, modèle, firmware et IP de chaque CDJ et DJM vu.
 3. **État de TCNet** — si l'interrupteur TCNET est activé et le nom de nœud d'ORVIK.
-4. **Liste des nœuds** — ORVIK et les nœuds TCNet vus dans les 10 dernières secondes.
+4. **Liste des nœuds** — ORVIK et les nœuds TCNet vus dans les 10 dernières secondes, chacun avec son port.
 5. **TYPE** — le rôle du nœud : SERVER envoie, CLIENT reçoit ; aussi REPEATER et AUTO. Avec TCNet activé et aucun CLIENT, une note apparaît sous la liste.
+
+**Couches TCNet** — sous la liste des nœuds, les huit couches TCNet et ce que chacune envoie. La couche n envoie le deck n tant que rien n'est changé. Cliquer sur une couche permet de choisir un deck, SMPTE A, B, MASTER ou l'horloge (heure du jour), ou rien. Un deck ou un timecode ne peut se trouver que dans une seule couche. L'en-tête indique les decks connectés qu'aucune couche n'envoie. Cela ne change que TCNet ; les decks à l'écran restent à leur place.
+
+Les colonnes de chaque tableau s'élargissent ou se resserrent en faisant glisser la ligne de leur en-tête ; un double clic les remet à leur largeur.
 
 ### 12.1 Avertissements de configuration
 
@@ -719,6 +723,8 @@ En miroir, MIRROR et l'adresse du serveur remplacent les boutons PRO DJ LINK et 
 | État | Désactivé, ou En cours et le port. Activé, un code QR, le code d'accès et les adresses apparaissent dessous. |
 | API REST | requêtes GET en lecture seule sur le serveur du visualiseur web, avec le même code d'accès et la même session. La description de la ligne liste les chemins sous `/api/v1/` (status, decks, layers, timecode, mixer, outputs ; JSON). Le visualiseur web doit être activé. |
 | État de l'API | l'adresse de l'API et le nombre de requêtes, ou la raison pour laquelle elle ne répond pas. |
+
+Sur l'écran des decks du Web Viewer, toucher le milieu de la forme d'onde d'un deck bascule entre la vue défilante et le morceau entier.
 
 ### Sortie audio
 

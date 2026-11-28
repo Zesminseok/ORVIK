@@ -5,6 +5,31 @@
 Changes in public releases. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).<br>
 Downloads are on the [latest release](https://github.com/Zesminseok/ORVIK/releases/latest) page.
 
+## [2.0.5] - 2026-11-29
+
+### Added
+
+- NETWORK: a TCNet layers table. Click a layer to choose what it sends over TCNet: a deck, SMPTE A, B, MASTER or the clock. The decks on screen stay where they are.
+- Web viewer: tap the middle of a deck's waveform to switch between the scrolling view and the whole track.
+- NETWORK: players show their firmware and TCNet nodes their port. The columns of every table can be resized by dragging the header.
+- MIXER and NETWORK scroll when dragged with a finger on a touch screen.
+
+### Changed
+
+- Eight virtual decks instead of six.
+- In the last 30 seconds of a track the overview blinks again: the played part, then what is left in the alert colour.
+- Cue comments on the waveform have a plate behind them, so they stay readable over a bright waveform.
+
+### Fixed
+
+- Some players did not give ORVIK their overview waveform and beat grid, and their hot cues could appear minutes late.
+- LTC: next to a frame boundary, the held frame of a stopped deck could step back and forth.
+- TCNet: a node that joined after a track was loaded did not get its artwork until the next load.
+- OUTPUT: a VU node set to MASTER sent nothing. With several DMX outputs, only the selected one showed its channel values.
+- NETWORK did not scroll.
+- Web viewer: on Android the page stood still after a return from another app until it was reloaded, and the light scheme's colours were changed by the browser's forced dark mode.
+- Web viewer: the loop zone looked dark for a moment when it was first drawn.
+
 ## [2.0.4] - 2026-11-22
 
 ### Added
@@ -393,6 +418,7 @@ ORVIK 2.0 is a native app (C++ / JUCE) that replaces the Electron app. It starts
 
 </details>
 
+[2.0.5]: https://github.com/Zesminseok/ORVIK/releases/tag/v2.0.5
 [2.0.4]: https://github.com/Zesminseok/ORVIK/releases/tag/v2.0.4
 [2.0.3]: https://github.com/Zesminseok/ORVIK/releases/tag/v2.0.3
 [2.0.2]: https://github.com/Zesminseok/ORVIK/releases/tag/v2.0.2

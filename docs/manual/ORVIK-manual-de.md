@@ -204,7 +204,7 @@ Steht der Deck-Modus auf VIRTUAL, spielen virtuelle Decks Audiodateien dieses Re
 7. **Gesamt-Wellenform** — klicken oder ziehen verschiebt die Position.
 8. **|◀, CUE, ▶** — CUE setzt in Pause den Cue-Punkt und spielt, solange es gehalten wird; bei Wiedergabe springt es zum Cue-Punkt zurück. ▶ spielt und pausiert; |◀ stoppt und springt an den Anfang.
 9. **Öffnen** — Klick wählt eine Audiodatei, oder eine Datei hierher ziehen.
-10. **Virtuelles Deck hinzufügen** — fügt ein weiteres virtuelles Deck hinzu, bis zu 6.
+10. **Virtuelles Deck hinzufügen** — fügt ein weiteres virtuelles Deck hinzu, bis zu 8.
 
 Unterstützte Dateien: MP3, WAV, AIFF, FLAC, AAC, M4A (AAC, ALAC), OGG, MP4 (Audio). Jedes Format, das ein CDJ öffnet, öffnet sich auch hier.
 
@@ -399,7 +399,7 @@ Der Fenstertitel nennt die gezeigten Gruppen: "Cue-Ansage (Alle)" oder die Grupp
 
 - **SMPTE-Master** — das Deck hinter dem MASTER-Layer von SMPTE OUT: MASTER ← A oder B, dann das Deck dieses Layers (Standard). Läuft MASTER auf CLOCK oder FREEWHEEL, der CDJ-Tempo-Master.
 - **Tempo-Master** — der CDJ-Master.
-- **ON-AIR-Deck (automatisch)** — das Deck, das gerade zu hören ist, gewählt nach Wiedergabe, Fader und Restzeit, so wie das Layout FLOW sein Hauptdeck wählt. Es kann wechseln, bevor der DJ MASTER drückt.
+- **Spielendes Deck (auto)** — das Deck, das gerade zu hören ist, gewählt nach Wiedergabe, Fader und Restzeit, so wie das Layout FLOW sein Hauptdeck wählt. Es kann wechseln, bevor der DJ MASTER drückt.
 
 Ohne ein solches Deck zeigt die Ansicht "Kein Master-Deck"; steht sein Titel nicht in der Set List, "Nicht in der Setlist"; hat der Titel keine Cues, "Dieser Track hat keine Cues."
 
@@ -437,7 +437,7 @@ In der großen Rückwärtszählung (die letzten 5, 10, 15 oder 30 s, im Einstell
 
 | Bereich | Elemente |
 | --- | --- |
-| Anzeige | Bildschirm (Board, Ebenen), Großer Countdown ab (5, 10, 15, 30 s), Takt.Schlag und Schlagfelder zeigen, Taktzählung ab (3, 5, 10), Sichtbare Gruppen, Wellenform-Farbe der Spuren (Track (CDJ), Grau, Aus), Folgendes Deck (SMPTE-Master, Tempo-Master, ON-AIR-Deck (automatisch)) |
+| Anzeige | Bildschirm (Board, Ebenen), Großer Countdown ab (5, 10, 15, 30 s), Takt.Schlag und Schlagfelder zeigen, Taktzählung ab (3, 5, 10), Sichtbare Gruppen, Wellenform-Farbe der Spuren (Track (CDJ), Grau, Aus), Folgendes Deck (SMPTE-Master, Tempo-Master, Spielendes Deck (auto)) |
 | Web-Ansicht | die Adresse für Telefone und Tablets, **Adresse kopieren**, **Im Browser öffnen**. Der Web-Viewer muss in den Einstellungen eingeschaltet sein. |
 | Sprachansage | Sprechen (Name+Zählen, Nur Name, Nur Zählen), Vorwarnung (8 Beats, 4 Beats), Zählen (3 Beats, Aus), Letztes Wort (GO, Aus), Stimme, Ausgang (Gerät, Kanal, Pegel, Test), Klick (Aus, Beim Zählen, Immer) und Klick-Lautstärke, ein Lautsprecher je Gruppe |
 
@@ -465,10 +465,14 @@ Ist der Web-Viewer in den Einstellungen eingeschaltet, öffnen Telefone, Tablets
 ![NETWORK](images/16-network.png)
 
 1. **PRO DJ LINK-Zustand** — ob ORVIK bereit ist, PRO DJ LINK zu empfangen. Ob CDJ zu sehen sind, zeigt die Geräteliste.
-2. **Geräteliste** — Nummer, Typ, Modell und IP jedes gesehenen CDJ und DJM.
+2. **Geräteliste** — Nummer, Typ, Modell, Firmware und IP jedes gesehenen CDJ und DJM.
 3. **TCNet-Zustand** — ob der TCNET-Schalter eingeschaltet ist, und der Knotenname von ORVIK.
-4. **Knotenliste** — ORVIK und die in den letzten 10 s gesehenen TCNet-Knoten.
+4. **Knotenliste** — ORVIK und die in den letzten 10 s gesehenen TCNet-Knoten, jeweils mit Port.
 5. **TYPE** — die Rolle des Knotens: SERVER sendet, CLIENT empfängt; außerdem REPEATER und AUTO. Ist TCNet eingeschaltet und kein CLIENT vorhanden, erscheint ein Hinweis unter der Liste.
+
+**TCNet-Layer** — unter der Knotenliste die acht TCNet-Layer und was jeder sendet. Layer n sendet Deck n, solange nichts geändert wird. Ein Klick auf einen Layer wählt ein Deck, SMPTE A, B, MASTER oder die Uhr (Tageszeit), oder nichts. Ein Deck oder ein Timecode kann nur in einem Layer liegen. Die Überschrift nennt die verbundenen Decks, die kein Layer sendet. Das ändert nur TCNet; die Decks auf dem Bildschirm bleiben, wo sie sind.
+
+Die Spalten jeder Tabelle lassen sich durch Ziehen der Linie in der Kopfzeile breiter oder schmaler machen; ein Doppelklick setzt sie zurück.
 
 ### 12.1 Warnungen zur Einrichtung
 
@@ -719,6 +723,8 @@ Beim Spiegeln ersetzen MIRROR und die Serveradresse die Schaltflächen PRO DJ LI
 | Status | Aus, oder Läuft und der Port. Eingeschaltet erscheinen darunter ein QR-Code, der Zugangscode und die Adressen. |
 | REST-API | schreibgeschützte GET-Anfragen an den Server des Web-Viewers, mit demselben Zugangscode und derselben Sitzung. Die Beschreibung der Zeile nennt die Pfade unter `/api/v1/` (status, decks, layers, timecode, mixer, outputs; JSON). Der Web-Viewer muss eingeschaltet sein. |
 | API-Status | die API-Adresse und die Zahl der Anfragen, oder warum sie nicht antwortet. |
+
+Auf der Deck-Seite des Web Viewers wechselt ein Tipp auf die Mitte der Wellenform eines Decks zwischen der laufenden Ansicht und dem ganzen Titel.
 
 ### Audio-Ausgang
 

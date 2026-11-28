@@ -12,6 +12,8 @@ ORVIK은 독립적인 호환성 도구입니다. AlphaTheta의 공식 PRO DJ LIN
 
 AlphaTheta, Pioneer DJ, CDJ, DJM, PRO DJ LINK, rekordbox, TC Supply, TCNet, ShowKontrol, Resolume, SMPTE 등 제품명, 기술명, 상표는 호환 대상을 설명하는 데 사용합니다. 각 상표의 권리는 해당 권리자에게 있습니다. 프로토콜이 공개되어 있다고 해서 별도 상표나 인증의 사용이 허가된다는 뜻은 아닙니다.
 
+QR 코드는 DENSO WAVE INCORPORATED의 등록상표입니다. MIDI는 MIDI Manufacturers Association과 AMEI의 상표입니다. Apple, macOS는 Apple Inc.의, Windows는 Microsoft Corporation의 상표입니다.
+
 ### 프로토콜 참고 자료
 
 PRO DJ LINK 호환성은 직접 캡처한 하드웨어 네트워크 패킷을 근거로 개발합니다. TCNet 출력은 [TC Supply가 공개한 TCNet LINK Specification V3.5.1B](https://www.tc-supply.com/support-documents)를 근거로 구현합니다.
@@ -24,9 +26,9 @@ PRO DJ LINK 호환성은 직접 캡처한 하드웨어 네트워크 패킷을 �
 
 | 구성요소 | 라이선스 | 원문 (`licenses/`) |
 | --- | --- | --- |
-| JUCE 9.0.3 (Raw Material Software Limited) | [JUCE 9 라이선스](https://juce.com/legal/juce-9-licence/) Starter 등급으로 사용 (JUCE는 AGPL-3.0-only와 이중 라이선스) | `juce/LICENSE.md`, 구성요소 목록 `juce/JUCE.spdx.json` |
+| JUCE 9.0.5 (Raw Material Software Limited) | [JUCE 9 라이선스](https://juce.com/legal/juce-9-licence/) Starter 등급으로 사용 (JUCE는 AGPL-3.0-only와 이중 라이선스) | `juce/LICENSE.md`, 구성요소 목록 `juce/JUCE.spdx.json` |
 | zlib 1.3.2 (JUCE에 포함) | Zlib | `zlib/LICENSE` |
-| HarfBuzz 14.2.1 (JUCE에 포함) | MIT-Modern-Variant, 해시 코드 일부는 MIT (Zilong Tan) | `harfbuzz/COPYING`, `harfbuzz/hb-algs-MIT.txt` |
+| HarfBuzz 15.0.0 (JUCE에 포함) | MIT-Modern-Variant, 해시 코드 일부는 MIT (Zilong Tan) | `harfbuzz/COPYING`, `harfbuzz/hb-algs-MIT.txt` |
 | SheenBidi 2.9.0 (JUCE에 포함) | Apache License 2.0 | `sheenbidi/LICENSE` |
 | LunaSVG 3.5.0, PlutoVG 1.3.2 (JUCE에 포함) | MIT | `lunasvg/LICENSE`, `plutovg/LICENSE` |
 | libpng 1.6.58 (JUCE에 포함) | PNG Reference Library License v2 | `libpng/LICENSE` |
@@ -78,6 +80,8 @@ ORVIK is an independent interoperability tool. It is not AlphaTheta's official P
 
 Product and technology names and trademarks, including AlphaTheta, Pioneer DJ, CDJ, DJM, PRO DJ LINK, rekordbox, TC Supply, TCNet, ShowKontrol, Resolume and SMPTE, identify compatibility targets. Each trademark remains with its respective owner. A publicly available protocol does not itself grant permission to use separate trademarks or certifications.
 
+QR Code is a registered trademark of DENSO WAVE INCORPORATED. MIDI is a trademark of the MIDI Manufacturers Association and AMEI. Apple and macOS are trademarks of Apple Inc.; Windows is a trademark of Microsoft Corporation.
+
 ### Protocol references
 
 PRO DJ LINK interoperability is developed from network packets captured directly from the hardware. TCNet output is implemented from the [TCNet LINK Specification V3.5.1B published by TC Supply](https://www.tc-supply.com/support-documents).
@@ -90,9 +94,9 @@ Each included component remains subject to its license regardless of the free-be
 
 | Component | License | Text (`licenses/`) |
 | --- | --- | --- |
-| JUCE 9.0.3 (Raw Material Software Limited) | Used under the [JUCE 9 licence](https://juce.com/legal/juce-9-licence/), Starter tier (JUCE is dual-licensed with AGPL-3.0-only) | `juce/LICENSE.md`, inventory `juce/JUCE.spdx.json` |
+| JUCE 9.0.5 (Raw Material Software Limited) | Used under the [JUCE 9 licence](https://juce.com/legal/juce-9-licence/), Starter tier (JUCE is dual-licensed with AGPL-3.0-only) | `juce/LICENSE.md`, inventory `juce/JUCE.spdx.json` |
 | zlib 1.3.2 (in JUCE) | Zlib | `zlib/LICENSE` |
-| HarfBuzz 14.2.1 (in JUCE) | MIT-Modern-Variant; part of the hash code MIT (Zilong Tan) | `harfbuzz/COPYING`, `harfbuzz/hb-algs-MIT.txt` |
+| HarfBuzz 15.0.0 (in JUCE) | MIT-Modern-Variant; part of the hash code MIT (Zilong Tan) | `harfbuzz/COPYING`, `harfbuzz/hb-algs-MIT.txt` |
 | SheenBidi 2.9.0 (in JUCE) | Apache License 2.0 | `sheenbidi/LICENSE` |
 | LunaSVG 3.5.0, PlutoVG 1.3.2 (in JUCE) | MIT | `lunasvg/LICENSE`, `plutovg/LICENSE` |
 | libpng 1.6.58 (in JUCE) | PNG Reference Library License v2 | `libpng/LICENSE` |

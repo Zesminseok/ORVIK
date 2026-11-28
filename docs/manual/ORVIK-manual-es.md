@@ -204,7 +204,7 @@ Con el modo de deck en VIRTUAL, los decks virtuales reproducen archivos de audio
 7. **Forma de onda general** — pulse o arrastre para mover la posición.
 8. **|◀, CUE, ▶** — CUE en pausa fija el punto de cue y reproduce mientras se mantiene; en reproducción vuelve al punto de cue. ▶ reproduce y pausa; |◀ detiene y vuelve al inicio.
 9. **Abrir** — pulse para elegir un archivo de audio o suelte uno aquí.
-10. **Añadir deck virtual** — añade otro deck virtual, hasta 6.
+10. **Añadir deck virtual** — añade otro deck virtual, hasta 8.
 
 Archivos admitidos: MP3, WAV, AIFF, FLAC, AAC, M4A (AAC, ALAC), OGG, MP4 (audio). Todo formato que abre un CDJ se abre aquí.
 
@@ -399,7 +399,7 @@ El título de la ventana indica los grupos que muestra: "Avisos de cue (Todo)" o
 
 - **Máster SMPTE** — el deck detrás de la capa MASTER de SMPTE OUT: MASTER ← A o B y luego el deck de esa capa (predeterminado). Mientras MASTER funciona con CLOCK o FREEWHEEL, el maestro de tempo CDJ.
 - **Máster de tempo** — el maestro CDJ.
-- **Deck en ON AIR (auto)** — el deck que está saliendo al aire, elegido por la reproducción, el fader y el tiempo restante, como la disposición FLOW elige su deck principal. Puede cambiar antes de que el DJ pulse MASTER.
+- **Deck sonando (auto)** — el deck que está saliendo al aire, elegido por la reproducción, el fader y el tiempo restante, como la disposición FLOW elige su deck principal. Puede cambiar antes de que el DJ pulse MASTER.
 
 Sin un deck así, la vista dice "Sin deck máster"; si su pista no está en el set list, "No está en el set list"; si la pista no tiene cues, "Esta pista no tiene cues."
 
@@ -437,7 +437,7 @@ En la cuenta atrás grande (los últimos 5, 10, 15 o 30 s, elegidos en la ventan
 
 | Sección | Elementos |
 | --- | --- |
-| Pantalla | pantalla (Tablero, Capas), cuenta atrás grande desde (5, 10, 15, 30 s), mostrar compases.tiempos y casillas de tiempo, contar tiempos desde (3, 5, 10), grupos visibles, color de la forma de onda de los carriles (Pista (CDJ), Gris, Apagado), deck a seguir (Máster SMPTE, Máster de tempo, Deck en ON AIR (auto)) |
+| Pantalla | pantalla (Tablero, Capas), cuenta atrás grande desde (5, 10, 15, 30 s), mostrar compases.tiempos y casillas de tiempo, contar tiempos desde (3, 5, 10), grupos visibles, color de la forma de onda de los carriles (Pista (CDJ), Gris, Apagado), deck a seguir (Máster SMPTE, Máster de tempo, Deck sonando (auto)) |
 | Vista web | la dirección para teléfonos y tabletas, **Copiar dirección**, **Abrir en el navegador**. El visor web debe estar activado en los ajustes. |
 | Avisos de voz | decir (Nombre+cuenta, Solo nombre, Solo cuenta), aviso (8 pulsos, 4 pulsos), cuenta (3 pulsos, No), última palabra (GO, No), voz, salida (dispositivo, canal, nivel, probar), clic (No, En la cuenta, Siempre) y volumen del clic, un altavoz por grupo |
 
@@ -465,10 +465,14 @@ Con el visor web activado en los ajustes, los teléfonos, tabletas y otros orden
 ![NETWORK](images/16-network.png)
 
 1. **Estado de PRO DJ LINK** — si ORVIK está listo para recibir PRO DJ LINK. Que haya CDJ visibles se ve en la lista de equipos.
-2. **Lista de equipos** — número, tipo, modelo e IP de cada CDJ y DJM visto.
+2. **Lista de equipos** — número, tipo, modelo, firmware e IP de cada CDJ y DJM visto.
 3. **Estado de TCNet** — si el interruptor TCNET está activado y el nombre de nodo de ORVIK.
-4. **Lista de nodos** — ORVIK y los nodos TCNet vistos en los últimos 10 s.
+4. **Lista de nodos** — ORVIK y los nodos TCNet vistos en los últimos 10 s, cada uno con su puerto.
 5. **TYPE** — el rol del nodo: SERVER envía, CLIENT recibe; también REPEATER y AUTO. Con TCNet activado y ningún CLIENT, aparece una nota bajo la lista.
+
+**Capas TCNet** — bajo la lista de nodos, las ocho capas TCNet y lo que envía cada una. La capa n envía el deck n mientras no se cambie. Haz clic en una capa para elegir un deck, SMPTE A, B, MASTER o el reloj (hora del día), o nada. Un deck o un código de tiempo solo puede estar en una capa. El encabezado muestra los decks conectados que ninguna capa envía. Esto solo cambia TCNet; los decks de la pantalla siguen en su sitio.
+
+Las columnas de todas las tablas se ensanchan o estrechan arrastrando la línea de su encabezado; un doble clic las devuelve a su ancho.
 
 ### 12.1 Avisos de configuración
 
@@ -719,6 +723,8 @@ En espejo, MIRROR y la dirección del servidor sustituyen a los botones PRO DJ L
 | Estado | Apagado, o En ejecución y el puerto. Activado, debajo aparecen un código QR, el código de acceso y las direcciones. |
 | API REST | solicitudes GET de solo lectura en el servidor del visor web, con el mismo código de acceso y la misma sesión. La descripción de la fila enumera las rutas bajo `/api/v1/` (status, decks, layers, timecode, mixer, outputs; JSON). El visor web debe estar activado. |
 | Estado de la API | la dirección de la API y el número de solicitudes, o por qué no responde. |
+
+En la pantalla de decks del visor web, tocar el centro de la forma de onda de un deck cambia entre la vista con desplazamiento y la pista entera.
 
 ### Salida de audio
 

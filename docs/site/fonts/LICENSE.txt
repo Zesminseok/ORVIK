@@ -17,7 +17,7 @@ jetbrains-mono-700-latin.woff2
   Source: https://www.jetbrains.com/lp/mono/
 
 DSEG7Classic-Regular.woff2
-  Copyright (c) 2018, keshikan (http://www.keshikan.net),
+  Copyright (c) 2020, keshikan (https://www.keshikan.net),
   with Reserved Font Name "DSEG".
   Licensed under the SIL Open Font License, Version 1.1.
   Source: https://github.com/keshikan/DSEG

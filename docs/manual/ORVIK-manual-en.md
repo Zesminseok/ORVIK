@@ -204,7 +204,7 @@ With the deck mode set to VIRTUAL, virtual decks play audio files on this comput
 7. **Overview waveform** — click or drag to move the play position.
 8. **|◀, CUE, ▶** — CUE while stopped sets the cue point there and plays while held; while playing it returns to the cue point. ▶ plays and pauses; |◀ stops and returns to the start of the track.
 9. **Open** — click to choose an audio file, or drop a file here.
-10. **Add virtual deck** — adds another virtual deck, up to 6.
+10. **Add virtual deck** — adds another virtual deck, up to 8.
 
 Files that can be opened: MP3, WAV, AIFF, FLAC, AAC, M4A (AAC, ALAC), OGG, MP4 (audio). Every format a CDJ opens can be opened here.
 
@@ -399,7 +399,7 @@ The window title names the groups it shows: "Cue call (all)" or the group names.
 
 - **SMPTE master** — the deck behind the SMPTE OUT MASTER layer: MASTER ← A or B, then that layer's deck (default). While MASTER runs on CLOCK or FREEWHEEL, the CDJ tempo master.
 - **Tempo master** — the CDJ master.
-- **On-air deck (auto)** — the deck that is going out, picked from playback, fader and time left the way the FLOW layout picks its main deck. It can move before the DJ presses MASTER.
+- **Playing deck (auto)** — the deck that is going out, picked from playback, fader and time left the way the FLOW layout picks its main deck. It can move before the DJ presses MASTER.
 
 Without such a deck the view says "No master deck"; when its track is not in the set list, "Not in the set list"; when the track has no cues, "No cues in this track."
 
@@ -437,7 +437,7 @@ In the big countdown (the last 5, 10, 15 or 30 s, chosen in the settings popup),
 
 | Section | Items |
 | --- | --- |
-| Display | screen (Board, Layers), big countdown from (5, 10, 15, 30 s), show bars.beats and beat boxes, beat count from (3, 5, 10), groups shown, waveform colour of the lanes (Track (CDJ), Grey, Off), deck to follow (SMPTE master, Tempo master, On-air deck (auto)) |
+| Display | screen (Board, Layers), big countdown from (5, 10, 15, 30 s), show bars.beats and beat boxes, beat count from (3, 5, 10), groups shown, waveform colour of the lanes (Track (CDJ), Grey, Off), deck to follow (SMPTE master, Tempo master, Playing deck (auto)) |
 | Web view | the address for phones and tablets, **Copy address**, **Open in browser**. The web viewer in Settings must be on. |
 | Voice calls | speak (Name+count, Name only, Count only), warn (8 beats, 4 beats), count (3 beats, Off), last word (GO, Off), voice, output (device, channel, level, test), click (Off, During counts, Always) and click volume, a speaker per group |
 
@@ -465,10 +465,14 @@ With the web viewer on in Settings, phones, tablets and other computers on the s
 ![NETWORK](images/16-network.png)
 
 1. **PRO DJ LINK state** — whether ORVIK is ready to receive PRO DJ LINK. Whether CDJs are actually visible is shown in the device list.
-2. **Device list** — the number, type, model and IP address of each CDJ and DJM seen.
+2. **Device list** — the number, type, model, firmware and IP address of each CDJ and DJM seen.
 3. **TCNet state** — whether the TCNET switch is on, and ORVIK's node name.
-4. **Node list** — ORVIK itself and the TCNet nodes seen in the last 10 s.
+4. **Node list** — ORVIK itself and the TCNet nodes seen in the last 10 s, each with its port.
 5. **TYPE** — the node role: SERVER sends, CLIENT receives; REPEATER and AUTO exist too. With TCNet on and no CLIENT at all, a note appears under the list.
+
+**TCNet layers** — under the node list, the eight TCNet layers and what each one sends. Layer n sends deck n unless you change it. Click a layer to choose a deck, SMPTE A, B, MASTER or the clock (time of day), or nothing. A deck or a timecode can be in one layer only. The heading lists the connected decks that no layer sends. This changes TCNet only; the decks on screen stay where they are.
+
+The columns of every table can be made wider or narrower by dragging the line in its heading; a double click puts them back.
 
 ### 12.1 Set-up warnings
 
@@ -719,6 +723,8 @@ While mirroring, MIRROR and the server address replace the header's PRO DJ LINK 
 | Status | Off, or Running and the port. When on, a QR code, the access code and the addresses appear below. |
 | REST API | read-only GET requests on the web viewer's server, with the same access code and session. The row's description lists the paths under `/api/v1/` (status, decks, layers, timecode, mixer, outputs; JSON). The web viewer must be on. |
 | API status | the API address and the number of requests, or why it does not answer. |
+
+On the web viewer's deck screen, tapping the middle of a deck's waveform switches between the scrolling view and the whole track.
 
 ### Audio output
 
